@@ -1,0 +1,83 @@
+package ru.vsu.gorshkov;
+
+import java.util.List;
+import java.util.Random;
+
+/**
+ * Замеряет время работы основных методов List.
+ * Каждый метод вызывается заданное число раз, а время фиксируется через System.nanoTime.
+ * Класс работает с любой реализацией List, поэтому подходит и для ArrayList, и для LinkedList.
+ */
+public class benchmark {
+
+    private final int operations_count;
+    private final Random random;
+
+    /**
+     * Создаёт benchmark с указанным числом повторов для каждого метода.
+     * Random инициализируется фиксированным зерном, чтобы замеры были повторяемыми.
+     *
+     * @param operations_count сколько раз вызывать каждый метод
+     */
+    public benchmark(int operations_count) {
+        this.operations_count = operations_count;
+        this.random = new Random(42);
+    }
+
+    /**
+     * Возвращает количество операций, заданное при создании.
+     *
+     * @return количество операций
+     */
+    public int get_operations_count() {
+        return operations_count;
+    }
+
+    /**
+     * Замеряет время добавления элементов в конец списка через add.
+     * Список перед замером не заполняется, чтобы видеть чистое время добавления.
+     *
+     * @param list список, с которым работаем
+     * @return результат замера для метода add
+     */
+    public benchmark_result run_add(List<Integer> list) {
+        list.clear();
+        long start = System.nanoTime();
+        for (int i = 0; i < operations_count; i++) {
+            list.add(i);
+        }
+        long end = System.nanoTime();
+        return new benchmark_result("add", operations_count, end - start);
+    }
+
+    /**
+     * Замеряет время чтения элементов по случайному индексу через get.
+     * Перед замером список заполняется, чтобы было откуда читать.
+     * Здесь хорошо видна разница между ArrayList и LinkedList.
+     *
+     * @param list список, с которым работаем
+     * @return результат замера для метода get
+     */
+    public benchmark_result run_get(List<Integer> list) {
+        fill_list(list);
+        long start = System.nanoTime();
+        for (int i = 0; i < operations_count; i++) {
+            list.get(random.nextInt(operations_count));
+        }
+        long end = System.nanoTime();
+        return new benchmark_result("get", operations_count, end - start);
+    }
+
+    /**
+     * Заполняет список числами от 0 до operations_count минус один.
+     * Перед заполнением список очищается, чтобы замеры не зависели от прошлого состояния.
+     *
+     * @param list список для заполнения
+     */
+    private void fill_list(List<Integer> list) {
+        list.clear();
+        for (int i = 0; i < operations_count; i++) {
+            list.add(i);
+        }
+    }
+}
