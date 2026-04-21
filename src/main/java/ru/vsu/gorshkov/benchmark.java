@@ -69,6 +69,24 @@ public class benchmark {
     }
 
     /**
+     * Замеряет время удаления элементов из начала списка через remove(0).
+     * Перед замером список заполняется, чтобы было что удалять.
+     * ArrayList сдвигает все элементы влево, LinkedList просто отцепляет голову.
+     *
+     * @param list список, с которым работаем
+     * @return результат замера для метода delete
+     */
+    public benchmark_result run_delete(List<Integer> list) {
+        fill_list(list);
+        long start = System.nanoTime();
+        for (int i = 0; i < operations_count; i++) {
+            list.remove(0);
+        }
+        long end = System.nanoTime();
+        return new benchmark_result("delete", operations_count, end - start);
+    }
+
+    /**
      * Заполняет список числами от 0 до operations_count минус один.
      * Перед заполнением список очищается, чтобы замеры не зависели от прошлого состояния.
      *
