@@ -87,6 +87,41 @@ public class benchmark {
     }
 
     /**
+     * Замеряет время замены элемента по случайному индексу через set.
+     * Перед замером список заполняется. Размер списка не меняется.
+     * Для ArrayList доступ по индексу занимает O(1), для LinkedList O(n).
+     *
+     * @param list список, с которым работаем
+     * @return результат замера для метода set
+     */
+    public benchmark_result run_set(List<Integer> list) {
+        fill_list(list);
+        long start = System.nanoTime();
+        for (int i = 0; i < operations_count; i++) {
+            list.set(random.nextInt(operations_count), i);
+        }
+        long end = System.nanoTime();
+        return new benchmark_result("set", operations_count, end - start);
+    }
+
+    /**
+     * Замеряет время поиска элементов через contains.
+     * Перед замером список заполняется. Для обеих коллекций поиск линейный по длине.
+     *
+     * @param list список, с которым работаем
+     * @return результат замера для метода contains
+     */
+    public benchmark_result run_contains(List<Integer> list) {
+        fill_list(list);
+        long start = System.nanoTime();
+        for (int i = 0; i < operations_count; i++) {
+            list.contains(random.nextInt(operations_count));
+        }
+        long end = System.nanoTime();
+        return new benchmark_result("contains", operations_count, end - start);
+    }
+
+    /**
      * Заполняет список числами от 0 до operations_count минус один.
      * Перед заполнением список очищается, чтобы замеры не зависели от прошлого состояния.
      *
